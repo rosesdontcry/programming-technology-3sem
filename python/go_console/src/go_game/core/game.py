@@ -9,20 +9,19 @@ class Game:
         self.captured = {1: 0, -1: 0}
         self.komi = komi
         self.passes = 0
-        self.previous = self.board.copy()
+        self.history = {self.board.snapshot()}
 
     def play(self, x, y):
         new_board, captured = move(
             self.board, x, y, self.current_player, self.previous
         )
-        self.previous = self.board
         self.board = new_board
+        self.history.add(new_board.snapshot())
         self.captured[self.current_player] += captured
         self.passes = 0
         self.current_player = -self.current_player
 
     def pass_turn(self):
-        self.previous = self.board
         self.passes += 1
         self.current_player = -self.current_player
 

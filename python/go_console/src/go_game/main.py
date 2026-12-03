@@ -1,7 +1,7 @@
 from core.game import Game
 from ui.renderer import draw_board, draw_input_row
 from core.exceptions import IllegalMove
-from core.score_count import *
+from core.score_count import area_score
 
 
 
@@ -18,8 +18,8 @@ def mark_dead(board, size):
             x, y = size - col, row - 1
             if view.in_bounds(x, y) and view.get(x, y) != 0:
                 group, _ = view.group_and_liberties(x, y)
-                dead |= group
-                view.remove(x, y)  # убираем группу с экрана
+                dead = dead.union(group)
+                view.remove(x, y)
         except ValueError:
             pass
 
@@ -42,7 +42,7 @@ def start_game(size):
 
     dead = mark_dead(game.board, size)
     draw_board(game.board)
-    score = area_score(game.board, game.captured, game.komi, dead)
+    score = area_score(game.board, game.komi, dead)
     print(f"чёрные: {score[1]}  белые: {score[-1]}")
     print("победили чёрные" if score[1] > score[-1] else "победили белые")
 

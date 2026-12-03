@@ -27,7 +27,7 @@ def move(board, x, y, color, banned):
     if not liberties:
         raise IllegalMove("suicide")
 
-    # ko (супер ко)
+    # супер ко
     if _board.snapshot in history:
         raise IllegalMove("ko")
 

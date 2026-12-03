@@ -30,7 +30,7 @@ def area_score(board, komi, dead=()):
                 score[cell] += 1         # камень на доске = 1 очко
             elif (x, y) not in seen:
                 region, borders = empty_region(b, x, y)
-                seen |= region
+                seen = seen.union(region)
                 if len(borders) == 1:    # область окружена одним цветом
                     score[borders.pop()] += len(region)
     return score
